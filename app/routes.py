@@ -22,6 +22,12 @@ def _dashboard_context(form_data: dict | None = None) -> dict:
     }
 
 
+@main_bp.get("/health")
+def health():
+    """Health check endpoint for container and uptime monitoring."""
+    return {"status": "ok"}, 200
+
+
 @main_bp.get("/")
 def index():
     """Render the main expense tracker dashboard."""
